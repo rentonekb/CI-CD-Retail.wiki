@@ -24,3 +24,12 @@ Restart=always
 systemctl daemon-reload
 
 service docker restart
+
+5. Далее ставим portainer.io
+https://docs.portainer.io/start/install/server/swarm/linux
+
+curl -L https://downloads.portainer.io/ee2-21/portainer-agent-stack.yml -o portainer-agent-stack.yml
+docker stack deploy -c portainer-agent-stack.yml portainer
+Меняем порт в файле portainer-agent-stack.yml с 9000 на 9999 тк 9000 это порт сонаркуба.
+
+
