@@ -36,4 +36,8 @@ docker stack deploy -c portainer-agent-stack.yml portainer
 
 После этого ждем пока контейнеры запустятся и появятся в docker ps
 
+6. После этого ставим Сонар куб из репа - > https://github.com/Daabramov/Sonarqube-for-1c-docker/tree/master
+
+
+
 
