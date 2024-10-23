@@ -26,10 +26,14 @@ systemctl daemon-reload
 service docker restart
 
 5. Далее ставим portainer.io
-https://docs.portainer.io/start/install/server/swarm/linux
+https://docs.portainer.io/start/install-ce/server/swarm/linux
 
-curl -L https://downloads.portainer.io/ee2-21/portainer-agent-stack.yml -o portainer-agent-stack.yml
-docker stack deploy -c portainer-agent-stack.yml portainer
+curl -L https://downloads.portainer.io/ce2-21/portainer-agent-stack.yml -o portainer-agent-stack.yml
+
 Меняем порт в файле portainer-agent-stack.yml с 9000 на 9999 тк 9000 это порт сонаркуба.
+
+docker stack deploy -c portainer-agent-stack.yml portainer
+
+После этого ждем пока контейнеры запустятся и появятся в docker ps
 
 
