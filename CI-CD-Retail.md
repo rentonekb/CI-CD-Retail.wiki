@@ -10,12 +10,12 @@ Type=notify
 # the default is not to use systemd for cgroups because the delegate issues still
 # exists and systemd currently does not support the cgroup feature set required
 # for containers run by docker
-ExecStart=/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock **\**
-        **-H tcp://0.0.0.0:2376 \**
-        **--tlsverify \**
-        **--tlscacert=/var/lib/docker/swarm/certificates/swarm-root-ca.crt \**
-        **--tlscert=/var/lib/docker/swarm/certificates/swarm-node.crt \**
-        **--tlskey=/var/lib/docker/swarm/certificates/swarm-node.key**
+ExecStart=/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock \
+        -H tcp://0.0.0.0:2376 \
+        --tlsverify \
+        --tlscacert=/var/lib/docker/swarm/certificates/swarm-root-ca.crt \
+        --tlscert=/var/lib/docker/swarm/certificates/swarm-node.crt \
+        --tlskey=/var/lib/docker/swarm/certificates/swarm-node.key
 ExecReload=/bin/kill -s HUP $MAINPID
 TimeoutStartSec=0
 RestartSec=2
