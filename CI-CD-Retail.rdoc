@@ -22,4 +22,5 @@ RestartSec=2
 Restart=always
 4. После правки demon файла делаем
 systemctl daemon-reload
+
 service docker restart
